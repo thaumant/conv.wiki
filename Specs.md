@@ -1,10 +1,10 @@
 ## Contents
 
 - [Common](#common)
-    - [spec.token](#spec-token)
-    - [spec.namespace](#spec-namespace)
-    - [spec.dump](#spec-dump)
-    - [spec.restore](#spec-restore)
+    - [spec.token](#spectoken)
+    - [spec.namespace](#specnamespace)
+    - [spec.dump](#specdump)
+    - [spec.restore](#specrestore)
     - [Matching the value](#matching-the-value)
 - [Class specs](#class-specs)
 - [Proto specs](#proto-specs)
