@@ -5,6 +5,7 @@
     - [#restore()](./Converter-methods#restore)
     - [#extendWith()](./Converter-methods#extendwith)
     - [#overrideBy()](./Converter-methods#overrideby)
+    - [#exclude()](./Converter-methods#exclude)
     - [#withOptions()](./Converter-methods#withoptions)
 - [Converter options](./Converter-options)
     - [options.serializer](./Converter-options#options-serializer)
