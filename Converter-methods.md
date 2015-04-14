@@ -6,6 +6,7 @@
 - [#restore()](#restore)
 - [#extendWith()](#extendwith)
 - [#overrideBy()](#overrideby)
+- [#exclude()](#exclude)
 - [#withOptions()](#withoptions)
 
 ## #serialize()
@@ -88,6 +89,31 @@ var conv = shaped.overrideBy({
 });
 shaped.serialize(new Date); // returns '{"$Date":"2015-06-07T12:34:56.789Z"}'
 conv.serialize(new Date);   // returns '{"$Date": 1433680496789}'
+```
+
+## #exclude()
+Type:
+```
+({
+    class?: Constructor,
+    proto?: object,
+    token?: string,
+    namespace?: string
+}): CompositeConv
+```
+
+Creates new converter with given class, prototype, token or namespace excluded. Also there is a difference in putting `token` and `namespace` together in contrast to specifying just one property:
+- just `token`: remove a single spec with the same token and no namespace;
+- both properties: remove a single spec with the same token and namespace;
+- just `namespace`: remove all specs with that namespace.
+
+Example:
+```
+var conv1 = require('conv'),
+    conv2 = conv1.exclude({class: Date})
+
+conv1.serialize(new Date) // returns '{"$Date":"2015-06-07T12:34:56.789Z"}'
+conv2.serialize(new Date) // returns '"2015-06-07T12:34:56.789Z"'
 ```
 
 ## #withOptions()
