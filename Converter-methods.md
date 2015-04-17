@@ -119,7 +119,7 @@ conv2.serialize(new Date) // returns '"2015-06-07T12:34:56.789Z"'
 ## #withOptions()
 Type: `(options: options): CompositeConv`
 
-Creates new converter with some [options](../Converter-options) changed.
+Creates new converter with some [options](./Converter-options) changed.
 
 Example:
 ```javascript
