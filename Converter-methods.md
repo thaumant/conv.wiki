@@ -16,7 +16,7 @@ Dump a value using `#dump()` and then stringify it using given serializer (JSON 
 
 Example:
 ```
-shaped.serialize(new Date) // returns '{"$Date":"2015-06-07T12:34:56.789Z"}'
+conv.serialize(new Date) // returns '{"$Date":"2015-06-07T12:34:56.789Z"}'
 ```
 
 ## #parse()
@@ -26,7 +26,7 @@ Parse a value using given serializer (JSON by default) then restore it using `#r
 
 Example:
 ```javascript
-shaped.parse('{"$Date":"2015-06-07T12:34:56.789Z"}') // returns new instance of Date
+conv.parse('{"$Date":"2015-06-07T12:34:56.789Z"}') // returns new instance of Date
 ```
 
 ## #dump()
@@ -40,7 +40,7 @@ This method is called in `#serialize()`, preparing a value for serialization fro
 
 Example:
 ```javascript
-shaped.dump(new Date) // returns object: {$Date: '2015-06-07T12:34:56.789Z'}
+conv.dump(new Date) // returns object: {$Date: '2015-06-07T12:34:56.789Z'}
 ```
 
 ## #restore()
@@ -54,7 +54,7 @@ This method is called in `#parse()`, restoring source value from dumped form fro
 
 Example:
 ```javascript
-shaped.restore({$Date: '2015-06-07T12:34:56.789Z'}) // returns new instance of Date
+conv.restore({$Date: '2015-06-07T12:34:56.789Z'}) // returns new instance of Date
 ```
 
 ## #extendWith()
@@ -69,7 +69,7 @@ Prefix and serializer are taken from the first converter.
 Example:
 ```javascript
 class Dummy {}
-var conv = shaped.extendWith({class: Dummy, dump: () => null});
+var conv = conv.extendWith({class: Dummy, dump: () => null});
 
 conv.serialize(new Dummy); // returns '{"$Dummy": null}'
 conv.parse('{"$Dummy": null}'); // returns new instance of Dummy
@@ -83,11 +83,11 @@ Prefix and serializer are taken from the last converter.
 
 Example:
 ```javascript
-var conv = shaped.overrideBy({
+var conv = conv.overrideBy({
     class: Date,
     encode: "valueOf"
 });
-shaped.serialize(new Date); // returns '{"$Date":"2015-06-07T12:34:56.789Z"}'
+conv.serialize(new Date); // returns '{"$Date":"2015-06-07T12:34:56.789Z"}'
 conv.serialize(new Date);   // returns '{"$Date": 1433680496789}'
 ```
 
@@ -123,7 +123,7 @@ Creates new converter with some [options](./Converter-options) changed.
 
 Example:
 ```javascript
-var conv = shaped.withOptions({prefix: '#'});
-shaped.serialize(new Date); // returns '{"$Date":"2015-06-07T12:34:56.789Z"}'
+var conv = conv.withOptions({prefix: '#'});
+conv.serialize(new Date); // returns '{"$Date":"2015-06-07T12:34:56.789Z"}'
 conv.serialize(new Date);   // returns '{"#Date":"2015-06-07T12:34:56.789Z"}'
 ```
